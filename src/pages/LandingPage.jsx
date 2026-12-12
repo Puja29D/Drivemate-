@@ -1,47 +1,88 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Search, Play, ShieldCheck, Activity, Users, Mic, Zap, Navigation, 
-  MapPin, Clock, Star, Calendar, CheckCircle, BarChart3, ChevronRight, ChevronLeft, Heart
+  MapPin, Star, Calendar, CheckCircle, BarChart3, ChevronRight, ChevronLeft, Heart, X
 } from 'lucide-react';
 import evLandscape from '../assets/clean_ev_hero.jpg';
 import chargerImg1 from '../assets/ev-hero.jpg';
 import chargerImg2 from '../assets/clean_ev_hero.jpg';
 import './LandingPage.css';
 
+const WAVEFORM_HEIGHTS = [10, 22, 14, 26, 12];
+
 const LandingPage = () => {
+  const navigate = useNavigate();
+  const [demoOpen, setDemoOpen] = useState(false);
+
+  useEffect(() => {
+    if (!demoOpen) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setDemoOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [demoOpen]);
+
   return (
     <div className="landing-page container">
       
       {/* 1. Hero Section */}
       <section className="hero-section">
         <div className="hero-bg-wrapper">
-          <img src={evLandscape} alt="Electric vehicle charging landscape" className="hero-bg-image" />
+          <video
+            className="hero-bg-video"
+            autoPlay
+            loop
+            muted
+            playsInline
+            poster={evLandscape}
+            aria-label="Electric vehicle charging animation"
+          >
+            <source src="/videos/hero-ev-loop.mp4" type="video/mp4" />
+          </video>
           <div className="hero-overlay"></div>
           
-          <div className="hero-content">
+          <motion.div
+            className="hero-content"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: 'easeOut' }}
+          >
             <h1 className="heading-hero">Charge Smarter.<br/>Drive Further.</h1>
             <p className="text-body hero-subtitle">
               Find trusted EV chargers, compare availability,<br/>and book instantly with AI assistance.
             </p>
             <div className="hero-actions">
-              <button className="btn btn-primary">
+              <button className="btn btn-primary" onClick={() => navigate('/find-chargers')}>
                 <Search size={18} />
                 Find Charger
               </button>
-              <button className="btn btn-secondary-outline">
+              <button className="btn btn-secondary-outline" onClick={() => setDemoOpen(true)}>
                 <Play size={18} color="var(--color-primary)" />
                 Watch Demo
               </button>
             </div>
-          </div>
+          </motion.div>
           
-          <div className="battery-card-overlay">
+          <motion.div
+            className="battery-card-overlay"
+            initial={{ opacity: 0, x: 24 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.65, delay: 0.15, ease: 'easeOut' }}
+          >
             <div className="card-header">
               <span className="card-label">Battery</span>
               <span className="card-value">30%</span>
             </div>
             <div className="battery-bar-container">
-              <div className="battery-bar" style={{ width: '30%' }}></div>
+              <motion.div
+                className="battery-bar"
+                initial={{ width: '0%' }}
+                animate={{ width: ['30%', '42%', '30%'] }}
+                transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+              />
             </div>
             <div className="card-details">
               <div className="detail-row">
@@ -57,7 +98,7 @@ const LandingPage = () => {
               <div className="status-dot"></div>
               Available
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -125,11 +166,33 @@ const LandingPage = () => {
             <div className="ai-voice-card">
               <div className="chat-bubble">My battery is 10%.<br/>Find a fast charger nearby.</div>
               <div className="mic-listening">
-                <div className="waveform"></div>
-                <div className="mic-button-large">
-                  <Mic size={24} color="white" />
+                <div className="waveform-bars">
+                  {WAVEFORM_HEIGHTS.map((h, idx) => (
+                    <motion.span
+                      key={idx}
+                      className="waveform-bar"
+                      animate={{ height: [6, h, 8] }}
+                      transition={{ duration: 1.1, repeat: Infinity, delay: idx * 0.12, ease: 'easeInOut' }}
+                    />
+                  ))}
                 </div>
-                <div className="waveform"></div>
+                <motion.div
+                  className="mic-button-large"
+                  animate={{ scale: [1, 1.07, 1] }}
+                  transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+                >
+                  <Mic size={24} color="white" />
+                </motion.div>
+                <div className="waveform-bars">
+                  {WAVEFORM_HEIGHTS.map((h, idx) => (
+                    <motion.span
+                      key={idx}
+                      className="waveform-bar"
+                      animate={{ height: [6, h, 8] }}
+                      transition={{ duration: 1.1, repeat: Infinity, delay: (4 - idx) * 0.12, ease: 'easeInOut' }}
+                    />
+                  ))}
+                </div>
               </div>
               <p className="listening-text">Listening...</p>
             </div>
@@ -170,7 +233,7 @@ const LandingPage = () => {
             <h2 className="heading-section">Trusted Community Chargers</h2>
             <p className="text-body mt-2">Verified chargers trusted by EV drivers.</p>
           </div>
-          <a href="/find-chargers" className="view-all-link">View All Chargers <ChevronRight size={16} /></a>
+          <Link to="/find-chargers" className="view-all-link">View All Chargers <ChevronRight size={16} /></Link>
         </div>
         
         <div className="chargers-grid-4">
@@ -314,13 +377,76 @@ const LandingPage = () => {
           <h2 className="cta-title">Ready to Charge Smarter?</h2>
           <p className="cta-desc">Join thousands of EV drivers using DriveMate AI.</p>
           <div className="flex gap-4 mt-6">
-            <button className="btn btn-primary">
+            <button className="btn btn-primary" onClick={() => navigate('/find-chargers')}>
               <Search size={18} /> Find Charger
             </button>
-            <button className="btn btn-white">Get Started</button>
+            <button className="btn btn-white" onClick={() => navigate('/register')}>Get Started</button>
           </div>
         </div>
       </section>
+
+      <AnimatePresence>
+        {demoOpen && (
+          <motion.div
+            className="demo-modal-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setDemoOpen(false)}
+          >
+            <motion.div
+              className="demo-modal-card"
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 12 }}
+              transition={{ duration: 0.2 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="demo-modal-header">
+                <div className="demo-modal-title">
+                  <Zap size={18} color="var(--color-primary)" />
+                  <span>DriveMate AI — Charging Experience Preview</span>
+                </div>
+                <button
+                  type="button"
+                  className="demo-modal-close"
+                  onClick={() => setDemoOpen(false)}
+                  aria-label="Close demo video"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+              <div className="demo-video-wrapper">
+                <video
+                  className="demo-video-player"
+                  controls
+                  autoPlay
+                  loop
+                  playsInline
+                  poster={evLandscape}
+                >
+                  <source src="/videos/hero-ev-loop.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div className="demo-modal-footer">
+                <span className="demo-modal-caption">
+                  Find verified fast chargers nearby, ask DriveMate AI by voice, and reserve your slot in seconds.
+                </span>
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={() => {
+                    setDemoOpen(false);
+                    navigate('/find-chargers');
+                  }}
+                >
+                  Explore Chargers
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
     </div>
   );

@@ -1,13 +1,19 @@
 import React from 'react';
-import { Search, MapPin, Star, ShieldCheck, Zap } from 'lucide-react';
+import { Search, Star, ShieldCheck, Zap } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import DashboardLayout from '../components/DashboardLayout';
+import { useAuth } from '../context/AuthContext';
 import mapImg from '../assets/map.jpg';
 import chargerImg1 from '../assets/ev-hero.jpg';
 import chargerImg2 from '../assets/clean_ev_hero.jpg';
 import './FindChargers.css';
 
 const FindChargers = () => {
-  return (
-    <div className="find-chargers container">
+  const { isAuthenticated } = useAuth();
+  const navigate = useNavigate();
+
+  const content = (
+    <div className={isAuthenticated ? 'find-chargers find-chargers-in-dashboard' : 'find-chargers container'}>
       {/* Sidebar Filters */}
       <aside className="filters-sidebar">
         {/* Search Inputs */}
@@ -151,7 +157,7 @@ const FindChargers = () => {
                   </div>
                   <div className="flex items-center gap-4">
                     <span className="charger-price">{charger.price}</span>
-                    <button className="btn-book">Book</button>
+                    <button className="btn-book" onClick={() => navigate(`/booking/${charger.id}`)}>Book</button>
                   </div>
                 </div>
               </div>
@@ -161,6 +167,12 @@ const FindChargers = () => {
       </div>
     </div>
   );
+
+  if (isAuthenticated) {
+    return <DashboardLayout>{content}</DashboardLayout>;
+  }
+
+  return content;
 };
 
 export default FindChargers;

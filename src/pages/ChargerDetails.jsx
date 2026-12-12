@@ -1,9 +1,13 @@
 import React from 'react';
 import { Star, MapPin, Clock, ShieldCheck, Zap } from 'lucide-react';
+import DashboardLayout from '../components/DashboardLayout';
+import { useAuth } from '../context/AuthContext';
 
 const ChargerDetails = () => {
-  return (
-    <div className="container" style={{ paddingTop: '2rem', paddingBottom: '4rem' }}>
+  const { isAuthenticated } = useAuth();
+
+  const content = (
+    <div className={isAuthenticated ? '' : 'container'} style={isAuthenticated ? undefined : { paddingTop: '2rem', paddingBottom: '4rem' }}>
       <div className="card" style={{ padding: '2rem' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
           <div>
@@ -60,6 +64,12 @@ const ChargerDetails = () => {
       </div>
     </div>
   );
+
+  if (isAuthenticated) {
+    return <DashboardLayout>{content}</DashboardLayout>;
+  }
+
+  return content;
 };
 
 export default ChargerDetails;

@@ -1,11 +1,17 @@
-import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ShieldCheck, Zap, Lock, Mail, Eye, ArrowRight } from 'lucide-react';
 import AuthLayout from './AuthLayout';
+import { useAuth } from '../../context/AuthContext';
 
 const Login = () => {
   const navigate = useNavigate();
-  
+  const location = useLocation();
+  const { login } = useAuth();
+  const [email, setEmail] = useState('');
+
+  const redirectTo = location.state?.from || '/dashboard';
+
   const features = [
     { icon: <ShieldCheck size={20} />, title: 'Find Trusted Chargers', desc: 'Verified community chargers' },
     { icon: <Zap size={20} />, title: 'AI Assistance', desc: 'Smart recommendations' },
@@ -14,8 +20,13 @@ const Login = () => {
 
   const handleLogin = (e) => {
     e.preventDefault();
-    // Simulate login and redirect to dashboard
-    navigate('/dashboard');
+    login({ email });
+    navigate(redirectTo, { replace: true });
+  };
+
+  const handleSocialLogin = () => {
+    login();
+    navigate(redirectTo, { replace: true });
   };
 
   return (
@@ -34,7 +45,13 @@ const Login = () => {
           <label className="detail-label" style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--color-text-primary)', fontWeight: '500' }}>Email address</label>
           <div className="input-with-icon">
             <Mail size={16} className="input-icon-left" />
-            <input type="email" placeholder="you@example.com" className="auth-input" />
+            <input
+              type="email"
+              placeholder="you@example.com"
+              className="auth-input"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
           </div>
         </div>
 
@@ -62,18 +79,18 @@ const Login = () => {
         <div className="auth-divider">or continue with</div>
 
         <div className="auth-social-buttons">
-          <button type="button" className="auth-social-btn" onClick={() => navigate('/dashboard')}>
+          <button type="button" className="auth-social-btn" onClick={handleSocialLogin}>
             <div style={{ width: '16px', height: '16px', borderRadius: '50%', background: 'conic-gradient(#ea4335 0 90deg, #34a853 90deg 180deg, #fbbc05 180deg 270deg, #4285f4 270deg 360deg)' }}></div>
             Google
           </button>
-          <button type="button" className="auth-social-btn" onClick={() => navigate('/dashboard')}>
+          <button type="button" className="auth-social-btn" onClick={handleSocialLogin}>
             <div style={{ width: '16px', height: '16px', borderRadius: '50%', background: '#000' }}></div>
             Apple
           </button>
         </div>
 
         <p className="auth-footer-text">
-          Don't have an account? <Link to="/register" className="auth-link">Create Account</Link>
+          Don't have an account? <Link to="/register" state={location.state} className="auth-link">Create Account</Link>
         </p>
       </form>
     </AuthLayout>

@@ -1,11 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { 
-  Zap, Search, Bell, ChevronDown, LayoutDashboard, MapPin, Calendar, 
-  Navigation, Car, User, Settings, Headset, ArrowRight, Mic, 
-  MessageSquare, FileText, Map, Settings2, Paperclip, Send, 
+  Zap, Search, Calendar, MapPin, ArrowRight, Mic, 
+  FileText, Map, Settings2, Paperclip, Send, 
   ShieldCheck, Battery, CheckCircle, ArrowLeft
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import DashboardLayout from '../components/DashboardLayout';
 import chargerImg1 from '../assets/ev-hero.jpg';
 import chargerImg2 from '../assets/clean_ev_hero.jpg';
 import './AiAssistant.css';
@@ -23,92 +22,8 @@ const AiAssistant = () => {
     }
   }, [view]);
 
-  // Shared Sidebar
-  const Sidebar = () => (
-    <aside className="dashboard-sidebar">
-      <Link to="/" className="sidebar-logo">
-        <Zap size={24} color="var(--color-primary)" />
-        <span>DriveMate AI</span>
-      </Link>
-      
-      <nav className="sidebar-nav">
-        <Link to="/dashboard" className="nav-item">
-          <LayoutDashboard size={18} />
-          <span>Dashboard</span>
-        </Link>
-        <Link to="/find-chargers" className="nav-item">
-          <MapPin size={18} />
-          <span>Find Chargers</span>
-        </Link>
-        <Link to="/ai-assistant" className="nav-item active">
-          <Zap size={18} />
-          <span>AI Assistant</span>
-        </Link>
-        <Link to="#" className="nav-item">
-          <Calendar size={18} />
-          <span>Booking History</span>
-        </Link>
-        <Link to="#" className="nav-item">
-          <Navigation size={18} />
-          <span>Nearby Places</span>
-        </Link>
-        <Link to="#" className="nav-item">
-          <Car size={18} />
-          <span>My Vehicle</span>
-        </Link>
-        <Link to="#" className="nav-item">
-          <User size={18} />
-          <span>Profile</span>
-        </Link>
-        <Link to="#" className="nav-item">
-          <Settings size={18} />
-          <span>Settings</span>
-        </Link>
-      </nav>
-      
-      <div className="sidebar-help">
-        <div className="help-icon"><Headset size={20} color="var(--color-primary)" /></div>
-        <div>
-          <h5>Need Help?</h5>
-          <p>Visit our Help Center</p>
-        </div>
-        <ArrowRight size={14} className="ml-auto text-secondary" />
-      </div>
-    </aside>
-  );
-
-  // Shared Header
-  const Header = () => (
-    <header className="dashboard-header">
-      <div className="search-bar">
-        <Search size={16} className="text-secondary" />
-        <input type="text" placeholder="Search chargers, locations or ask DriveMate..." />
-      </div>
-      
-      <div className="header-actions">
-        <button className="icon-btn-relative">
-          <Bell size={20} />
-          <span className="notification-dot"></span>
-        </button>
-        <div className="user-profile">
-          <div className="avatar">
-            <img src="https://ui-avatars.com/api/?name=Pooja+Sharma&background=random" alt="Pooja" />
-          </div>
-          <span className="user-name">Pooja Sharma</span>
-          <ChevronDown size={16} className="text-secondary" />
-        </div>
-      </div>
-    </header>
-  );
-
   return (
-    <div className="dashboard-layout">
-      <Sidebar />
-
-      <main className="dashboard-main">
-        <Header />
-
-        <div className="ai-content-area">
+    <DashboardLayout contentClassName="ai-content-area">
           
           {/* VIEW 1: HOME */}
           {view === 'home' && (
@@ -361,9 +276,7 @@ const AiAssistant = () => {
             </div>
           )}
 
-        </div>
-      </main>
-    </div>
+    </DashboardLayout>
   );
 };
 

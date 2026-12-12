@@ -1,8 +1,12 @@
 import React from 'react';
+import DashboardLayout from '../components/DashboardLayout';
+import { useAuth } from '../context/AuthContext';
 
 const BookingFlow = () => {
-  return (
-    <div className="container" style={{ paddingTop: '2rem', paddingBottom: '4rem', maxWidth: '800px' }}>
+  const { isAuthenticated } = useAuth();
+
+  const content = (
+    <div className={isAuthenticated ? '' : 'container'} style={{ paddingTop: isAuthenticated ? '0' : '2rem', paddingBottom: '4rem', maxWidth: '800px', margin: '0 auto' }}>
       <h1 className="heading-section" style={{ textAlign: 'center', marginBottom: '2rem' }}>Book Charger</h1>
       
       {/* Wizard Steps */}
@@ -55,6 +59,12 @@ const BookingFlow = () => {
       </div>
     </div>
   );
+
+  if (isAuthenticated) {
+    return <DashboardLayout>{content}</DashboardLayout>;
+  }
+
+  return content;
 };
 
 export default BookingFlow;

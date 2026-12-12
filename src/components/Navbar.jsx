@@ -1,10 +1,12 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Zap } from 'lucide-react';
+import { Zap, LogOut } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 import './Navbar.css';
 
 const Navbar = () => {
   const location = useLocation();
+  const { isAuthenticated, user, logout } = useAuth();
   const isActive = (path) => location.pathname === path ? 'nav-link active' : 'nav-link';
 
   return (
@@ -22,8 +24,26 @@ const Navbar = () => {
       </div>
       
       <div className="navbar-actions">
-        <Link to="/login" className="btn btn-secondary">Sign In</Link>
-        <Link to="/register" className="btn btn-primary">Get Started</Link>
+        {isAuthenticated ? (
+          <>
+            <Link to="/profile" className="navbar-user-pill">
+              <img
+                src={`https://ui-avatars.com/api/?name=${encodeURIComponent(user?.name || 'Pooja Sharma')}&background=5c7cfa&color=fff`}
+                alt={user?.name || 'User'}
+              />
+              <span>{user?.name || 'Pooja Sharma'}</span>
+            </Link>
+            <button type="button" onClick={logout} className="btn btn-secondary">
+              <LogOut size={16} />
+              Sign Out
+            </button>
+          </>
+        ) : (
+          <>
+            <Link to="/login" className="btn btn-secondary">Sign In</Link>
+            <Link to="/register" className="btn btn-primary">Get Started</Link>
+          </>
+        )}
       </div>
     </nav>
   );

@@ -68,9 +68,15 @@
   height: 100%;
   border-radius: 24px;
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4rem;
+  gap: 2rem;
 }
 
-.hero-bg-image {
+.hero-bg-image,
+.hero-bg-video {
   position: absolute;
   top: 0;
   left: 0;
@@ -80,21 +86,117 @@
   z-index: 0;
 }
 
+/* Watch Demo Modal */
+.demo-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  z-index: 1000;
+}
+
+.demo-modal-card {
+  width: 100%;
+  max-width: 860px;
+  background: white;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow-float);
+  border: 1px solid var(--color-border);
+}
+
+.demo-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.demo-modal-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.demo-modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+  transition: background 0.2s;
+}
+
+.demo-modal-close:hover {
+  background: var(--color-border);
+  color: var(--color-text-primary);
+}
+
+.demo-video-wrapper {
+  position: relative;
+  background: #0f172a;
+  aspect-ratio: 16 / 9;
+}
+
+.demo-video-player {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.demo-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: var(--color-surface);
+  flex-wrap: wrap;
+}
+
+.demo-modal-caption {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+/* Live Waveform Bars in AI Preview */
+.waveform-bars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+}
+
+.waveform-bar {
+  width: 3px;
+  border-radius: 99px;
+  background: var(--color-primary);
+}
+
 .hero-overlay {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(to right, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.7) 40%, rgba(255,255,255,0) 100%);
+  background: linear-gradient(to right, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.55) 38%, rgba(255,255,255,0) 65%);
   z-index: 0;
 }
 
 .hero-content {
-  position: absolute;
-  top: 50%;
-  left: 4rem;
-  transform: translateY(-50%);
+  position: relative;
   z-index: 1;
   max-width: 550px;
 }
@@ -125,14 +227,11 @@
 }
 
 .battery-card-overlay {
-  position: absolute;
-  top: 50%;
-  right: 4rem;
-  transform: translateY(-50%);
+  position: relative;
   z-index: 1;
   width: 280px;
-  background-color: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(12px);
+  flex-shrink: 0;
+  background-color: rgba(255, 255, 255, 0.96);
   padding: 1.5rem;
   border-radius: 20px;
   box-shadow: var(--shadow-lg);

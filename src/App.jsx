@@ -1,7 +1,9 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { AuthProvider, useAuth } from './context/AuthContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import RequireAuth from './components/RequireAuth';
 
 // Public pages
 import LandingPage from './pages/LandingPage';
@@ -35,9 +37,20 @@ const DASHBOARD_ROUTES = [
   '/owner-dashboard', '/admin-dashboard',
 ];
 
+function usesDashboardChrome(pathname, isAuthenticated) {
+  if (!isAuthenticated) return false;
+  return (
+    DASHBOARD_ROUTES.includes(pathname) ||
+    pathname === '/find-chargers' ||
+    pathname.startsWith('/charger/') ||
+    pathname.startsWith('/booking/')
+  );
+}
+
 function AppContent() {
   const location = useLocation();
-  const isDashboardPage = DASHBOARD_ROUTES.includes(location.pathname);
+  const { isAuthenticated } = useAuth();
+  const isDashboardPage = usesDashboardChrome(location.pathname, isAuthenticated);
 
   return (
     <div className="app-container">
@@ -56,18 +69,102 @@ function AppContent() {
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/reset-password" element={<ResetPassword />} />
 
-          {/* User Dashboard — own sidebar layout */}
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/ai-assistant" element={<AiAssistant />} />
-          <Route path="/booking-history" element={<BookingHistory />} />
-          <Route path="/nearby-places" element={<NearbyPlaces />} />
-          <Route path="/my-vehicle" element={<MyVehicle />} />
-          <Route path="/profile" element={<Profile />} />
-          <Route path="/settings" element={<Settings />} />
+          {/* User Dashboard — protected, own sidebar layout when signed in */}
+          <Route
+            path="/dashboard"
+            element={
+              <RequireAuth
+                title="Sign in to open your Dashboard"
+                description="View your vehicle battery status, upcoming bookings, and personalized charging insights."
+              >
+                <Dashboard />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/ai-assistant"
+            element={
+              <RequireAuth
+                title="Sign in to use DriveMate AI Assistant"
+                description="Ask DriveMate AI for fast chargers, route planning, and live vehicle recommendations once you are signed in."
+              >
+                <AiAssistant />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/booking-history"
+            element={
+              <RequireAuth
+                title="Sign in to view Booking History"
+                description="Access your past and upcoming EV charging sessions."
+              >
+                <BookingHistory />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/nearby-places"
+            element={
+              <RequireAuth
+                title="Sign in to explore Nearby Places"
+                description="Discover amenities and dining near your charging stations."
+              >
+                <NearbyPlaces />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/my-vehicle"
+            element={
+              <RequireAuth
+                title="Sign in to manage My Vehicle"
+                description="View and update your EV profile, battery capacity, and connector preferences."
+              >
+                <MyVehicle />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/profile"
+            element={
+              <RequireAuth
+                title="Sign in to view your Profile"
+                description="Manage your DriveMate AI account details and preferences."
+              >
+                <Profile />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/settings"
+            element={
+              <RequireAuth
+                title="Sign in to open Settings"
+                description="Configure notifications, privacy, and security options."
+              >
+                <Settings />
+              </RequireAuth>
+            }
+          />
 
           {/* Admin / Owner */}
-          <Route path="/owner-dashboard" element={<OwnerDashboard />} />
-          <Route path="/admin-dashboard" element={<AdminDashboard />} />
+          <Route
+            path="/owner-dashboard"
+            element={
+              <RequireAuth title="Sign in to access Owner Dashboard">
+                <OwnerDashboard />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/admin-dashboard"
+            element={
+              <RequireAuth title="Sign in to access Admin Dashboard">
+                <AdminDashboard />
+              </RequireAuth>
+            }
+          />
         </Routes>
       </main>
       {!isDashboardPage && <Footer />}
@@ -77,9 +174,11 @@ function AppContent() {
 
 function App() {
   return (
-    <Router>
-      <AppContent />
-    </Router>
+    <AuthProvider>
+      <Router>
+        <AppContent />
+      </Router>
+    </AuthProvider>
   );
 }
 

@@ -13,8 +13,8 @@
   flex-direction: column;
   padding: 1.5rem 1rem;
   position: sticky;
-  top: 65px; /* Offset for global Navbar */
-  height: calc(100vh - 65px);
+  top: 0;
+  height: 100vh;
   z-index: 10;
 }
 

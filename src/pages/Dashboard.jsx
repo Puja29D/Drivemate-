@@ -1,10 +1,11 @@
 import React from 'react';
 import { 
-  Zap, Search, Bell, ChevronDown, LayoutDashboard, MapPin, Calendar, 
-  Navigation, Car, User, Settings, CloudSun, Battery, Clock, CheckCircle, 
-  ArrowRight, ShieldCheck, Headset, MoreHorizontal
+  Zap, Search, Settings, MapPin, Calendar, CloudSun, Battery, Clock, CheckCircle, 
+  ArrowRight, ShieldCheck, MoreHorizontal
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import DashboardLayout from '../components/DashboardLayout';
+import { useAuth } from '../context/AuthContext';
 import mapImg from '../assets/map.jpg';
 import carBg from '../assets/auth_bg.jpg';
 import chargerImg1 from '../assets/ev-hero.jpg';
@@ -12,91 +13,15 @@ import chargerImg2 from '../assets/clean_ev_hero.jpg';
 import './Dashboard.css';
 
 const Dashboard = () => {
+  const { user } = useAuth();
+  const firstName = (user?.name || 'Pooja Sharma').split(' ')[0];
+
   return (
-    <div className="dashboard-layout">
-      {/* Sidebar */}
-      <aside className="dashboard-sidebar">
-        <Link to="/" className="sidebar-logo">
-          <Zap size={24} color="var(--color-primary)" />
-          <span>DriveMate AI</span>
-        </Link>
-        
-        <nav className="sidebar-nav">
-          <Link to="/dashboard" className="nav-item active">
-            <LayoutDashboard size={18} />
-            <span>Dashboard</span>
-          </Link>
-          <Link to="/find-chargers" className="nav-item">
-            <MapPin size={18} />
-            <span>Find Chargers</span>
-          </Link>
-          <Link to="/ai-assistant" className="nav-item">
-            <Zap size={18} />
-            <span>AI Assistant</span>
-          </Link>
-          <Link to="/booking-history" className="nav-item">
-            <Calendar size={18} />
-            <span>Booking History</span>
-          </Link>
-          <Link to="/nearby-places" className="nav-item">
-            <Navigation size={18} />
-            <span>Nearby Places</span>
-          </Link>
-          <Link to="/my-vehicle" className="nav-item">
-            <Car size={18} />
-            <span>My Vehicle</span>
-          </Link>
-          <Link to="/profile" className="nav-item">
-            <User size={18} />
-            <span>Profile</span>
-          </Link>
-          <Link to="/settings" className="nav-item">
-            <Settings size={18} />
-            <span>Settings</span>
-          </Link>
-        </nav>
-        
-        <div className="sidebar-help">
-          <div className="help-icon"><Headset size={20} color="var(--color-primary)" /></div>
-          <div>
-            <h5>Need Help?</h5>
-            <p>Visit our Help Center</p>
-          </div>
-          <ArrowRight size={14} className="ml-auto text-secondary" />
-        </div>
-      </aside>
-
-      {/* Main Content */}
-      <main className="dashboard-main">
-        {/* Top Header */}
-        <header className="dashboard-header">
-          <div className="search-bar">
-            <Search size={16} className="text-secondary" />
-            <input type="text" placeholder="Search chargers, locations or ask DriveMate..." />
-          </div>
-          
-          <div className="header-actions">
-            <button className="icon-btn-relative">
-              <Bell size={20} />
-              <span className="notification-dot"></span>
-            </button>
-            <div className="user-profile">
-              <div className="avatar">
-                <img src="https://ui-avatars.com/api/?name=Pooja+Sharma&background=random" alt="Pooja" />
-              </div>
-              <span className="user-name">Pooja Sharma</span>
-              <ChevronDown size={16} className="text-secondary" />
-            </div>
-          </div>
-        </header>
-
-        {/* Dashboard Content */}
-        <div className="dashboard-content">
-          
+    <DashboardLayout>
           {/* Welcome Section */}
           <div className="welcome-section">
             <div>
-              <h1 className="welcome-title">Welcome back, Pooja! <span className="wave">👋</span></h1>
+              <h1 className="welcome-title">Welcome back, {firstName}! <span className="wave">👋</span></h1>
               <p className="welcome-subtitle">Ready to charge smarter today? DriveMate AI is here to help.</p>
             </div>
             <div className="welcome-widgets">
@@ -308,9 +233,7 @@ const Dashboard = () => {
             </div>
           </div>
 
-        </div>
-      </main>
-    </div>
+    </DashboardLayout>
   );
 };
 
