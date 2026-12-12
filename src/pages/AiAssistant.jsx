@@ -1,15 +1,19 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { 
   Zap, Search, Calendar, MapPin, ArrowRight, Mic, 
   FileText, Map, Settings2, Paperclip, Send, 
-  ShieldCheck, Battery, CheckCircle, ArrowLeft
+  ShieldCheck, Battery, CheckCircle, ArrowLeft, Star, Tag
 } from 'lucide-react';
 import DashboardLayout from '../components/DashboardLayout';
 import chargerImg1 from '../assets/ev-hero.jpg';
 import chargerImg2 from '../assets/clean_ev_hero.jpg';
 import './AiAssistant.css';
 
+const STATIC_WAVE_BARS = [10, 18, 26, 14, 20, 12];
+
 const AiAssistant = () => {
+  const navigate = useNavigate();
   const [view, setView] = useState('home'); // 'home', 'listening', 'chat', 'recommendations'
 
   // Auto-transition from listening to chat
@@ -34,19 +38,27 @@ const AiAssistant = () => {
                 <p className="ai-subtitle">Get instant answers, find chargers, check your vehicle status and more.</p>
                 
                 <div className="ai-mic-center">
-                  <div className="waveform-placeholder">||||| ||| | |||||</div>
-                  <button className="ai-big-mic" onClick={() => setView('listening')}>
+                  <div className="waveform-static" aria-hidden="true">
+                    {STATIC_WAVE_BARS.map((h, i) => (
+                      <span key={i} className="wave-bar" style={{ height: `${h}px` }} />
+                    ))}
+                  </div>
+                  <button className="ai-big-mic" onClick={() => setView('listening')} aria-label="Start voice query">
                     <Mic size={32} color="white" />
                   </button>
-                  <div className="waveform-placeholder">||||| ||| | |||||</div>
+                  <div className="waveform-static" aria-hidden="true">
+                    {STATIC_WAVE_BARS.slice().reverse().map((h, i) => (
+                      <span key={i} className="wave-bar" style={{ height: `${h}px` }} />
+                    ))}
+                  </div>
                 </div>
                 
                 <p className="ai-tap-text">Tap the mic and start speaking</p>
                 
                 <div className="ai-suggested-chips">
-                  <button className="ai-chip"><Search size={14} /> Find a fast charger nearby</button>
-                  <button className="ai-chip"><Battery size={14} /> What's my battery range?</button>
-                  <button className="ai-chip"><MapPin size={14} /> Show nearest restaurants</button>
+                  <button className="ai-chip" onClick={() => setView('chat')}><Search size={14} /> Find a fast charger nearby</button>
+                  <button className="ai-chip" onClick={() => setView('chat')}><Battery size={14} /> What's my battery range?</button>
+                  <button className="ai-chip" onClick={() => navigate('/nearby-places')}><MapPin size={14} /> Show nearest restaurants</button>
                 </div>
               </div>
               
@@ -167,18 +179,24 @@ const AiAssistant = () => {
                     {/* Horizontal Chargers List */}
                     <div className="chat-chargers-scroll">
                       {[
-                        { name: 'GreenCharge Hub', badge: '⭐ Best Match', rating: '4.8', dist: '2.1 km', speed: '120kW', price: '₹24/kWh', img: chargerImg1 },
+                        { name: 'GreenCharge Hub', badge: 'Best Match', rating: '4.8', dist: '2.1 km', speed: '120kW', price: '₹24/kWh', img: chargerImg1 },
                         { name: 'ChargePoint Arena', badge: '', rating: '4.6', dist: '3.6 km', speed: '100kW', price: '₹22/kWh', img: chargerImg2 },
                         { name: 'Voltify Station', badge: '', rating: '4.5', dist: '4.2 km', speed: '120kW', price: '₹26/kWh', img: chargerImg1 }
                       ].map((c, i) => (
                         <div key={i} className="chat-charger-card">
                           <div className="chat-charger-img">
                             <img src={c.img} alt={c.name} />
-                            {c.badge && <span className="best-match-badge">{c.badge}</span>}
+                            {c.badge && (
+                              <span className="best-match-badge">
+                                <Star size={10} fill="white" color="white" /> {c.badge}
+                              </span>
+                            )}
                           </div>
                           <div className="chat-charger-details">
                             <h4 className="font-bold text-sm mb-1">{c.name}</h4>
-                            <p className="text-xs text-secondary mb-2">⭐ {c.rating} • {c.dist}</p>
+                            <p className="text-xs text-secondary mb-2 flex items-center gap-1">
+                              <Star size={12} fill="#F59E0B" color="#F59E0B" /> {c.rating} • {c.dist}
+                            </p>
                             <div className="flex gap-2 text-xs mb-3">
                               <span className="flex items-center gap-1"><Battery size={10} /> {c.speed}</span>
                               <span className="flex items-center gap-1"><CheckCircle size={10} /> CCS</span>
@@ -195,9 +213,9 @@ const AiAssistant = () => {
                     
                     {/* Suggestion Chips in Chat */}
                     <div className="chat-suggestions">
-                      <button className="chat-chip"><Map size={12} /> Show on map</button>
-                      <button className="chat-chip"><Settings2 size={12} /> Compare chargers</button>
-                      <button className="chat-chip"><Search size={12} /> Find cheaper options</button>
+                      <button className="chat-chip" onClick={() => navigate('/find-chargers')}><Map size={12} /> Show on map</button>
+                      <button className="chat-chip" onClick={() => setView('recommendations')}><Settings2 size={12} /> Compare chargers</button>
+                      <button className="chat-chip" onClick={() => setView('recommendations')}><Search size={12} /> Find cheaper options</button>
                     </div>
                   </div>
                 </div>
@@ -218,7 +236,7 @@ const AiAssistant = () => {
           {/* VIEW 4: RECOMMENDATIONS (Full page) */}
           {view === 'recommendations' && (
             <div className="ai-recommendations-view">
-              <div className="flex justify-between items-center mb-6">
+              <div className="ai-rec-header mb-6">
                 <div>
                   <button className="text-primary font-medium flex items-center gap-1 mb-2" onClick={() => setView('chat')}>
                     <ArrowLeft size={16} /> Back to Chat
@@ -226,7 +244,7 @@ const AiAssistant = () => {
                   <h2 className="text-2xl font-bold">Recommended Chargers for You</h2>
                   <p className="text-secondary text-sm">Based on your battery level (10%), estimated range (25 km) and preferences.</p>
                 </div>
-                <button className="btn-secondary-outline text-sm">
+                <button className="btn-secondary-outline text-sm" onClick={() => navigate('/find-chargers')}>
                   <Map size={16} /> View on Map
                 </button>
               </div>
@@ -240,20 +258,26 @@ const AiAssistant = () => {
               
               <div className="rec-grid-4">
                 {[
-                  { name: 'GreenCharge Hub', badge: '⭐ Best Match', badgeColor: 'bg-blue-primary', rating: '4.8', dist: '2.1 km', speed: '120kW', price: '₹24/kWh', img: chargerImg1 },
-                  { name: 'Voltify Station', badge: '⚡ Fastest', badgeColor: 'bg-purple-primary', rating: '4.5', dist: '4.2 km', speed: '150kW', price: '₹24/kWh', img: chargerImg2 },
-                  { name: 'EcoCharge Point', badge: '💰 Most Affordable', badgeColor: 'bg-green-primary', rating: '4.3', dist: '5.1 km', speed: '60kW', price: '₹18/kWh', img: chargerImg1 },
-                  { name: 'ChargePoint Arena', badge: '📍 Nearest', badgeColor: 'bg-orange-primary', rating: '4.6', dist: '3.6 km', speed: '100kW', price: '₹22/kWh', img: chargerImg2 }
-                ].map((c, i) => (
+                  { id: 1, name: 'GreenCharge Hub', badge: 'Best Match', BadgeIcon: Star, primary: true, rating: '4.8', dist: '2.1 km', speed: '120kW', price: '₹24/kWh', img: chargerImg1 },
+                  { id: 3, name: 'Voltify Station', badge: 'Fastest', BadgeIcon: Zap, primary: false, rating: '4.5', dist: '4.2 km', speed: '150kW', price: '₹24/kWh', img: chargerImg2 },
+                  { id: 4, name: 'EcoCharge Point', badge: 'Most Affordable', BadgeIcon: Tag, primary: false, rating: '4.3', dist: '5.1 km', speed: '60kW', price: '₹18/kWh', img: chargerImg1 },
+                  { id: 2, name: 'ChargePoint Arena', badge: 'Nearest', BadgeIcon: MapPin, primary: false, rating: '4.6', dist: '3.6 km', speed: '100kW', price: '₹22/kWh', img: chargerImg2 }
+                ].map((c, i) => {
+                  const BadgeIcon = c.BadgeIcon;
+                  return (
                   <div key={i} className="rec-full-card">
                     <div className="rec-full-img">
                       <img src={c.img} alt={c.name} />
-                      <div className={`rec-top-badge ${c.badgeColor}`}>{c.badge}</div>
-                      <button className="heart-btn-small top-right"><Settings2 size={14} /></button>
+                      <div className={`rec-top-badge ${c.primary ? 'bg-blue-primary' : 'bg-dark-glass'}`}>
+                        <BadgeIcon size={11} /> {c.badge}
+                      </div>
+                      <button className="heart-btn-small top-right" aria-label="Charger settings"><Settings2 size={14} /></button>
                     </div>
                     <div className="rec-full-details">
                       <h3 className="font-bold text-lg mb-1">{c.name}</h3>
-                      <p className="text-xs text-secondary mb-3">⭐ {c.rating} • {c.dist}</p>
+                      <p className="text-xs text-secondary mb-3 flex items-center gap-1">
+                        <Star size={12} fill="#F59E0B" color="#F59E0B" /> {c.rating} • {c.dist}
+                      </p>
                       
                       <div className="flex gap-4 text-xs font-medium mb-4 pb-4 border-b">
                         <span className="flex items-center gap-1"><Battery size={14} color="var(--color-text-secondary)"/> {c.speed}</span>
@@ -267,11 +291,12 @@ const AiAssistant = () => {
                       
                       <div className="flex justify-between items-end mt-auto">
                         <span className="font-bold text-xl">{c.price}</span>
-                        <button className="btn-chat-book w-auto px-6">Book Now</button>
+                        <button className="btn-chat-book w-auto px-6" onClick={() => navigate(`/booking/${c.id}`)}>Book Now</button>
                       </div>
                     </div>
                   </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           )}

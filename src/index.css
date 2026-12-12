@@ -181,6 +181,9 @@ button {
 }
 
 @media (max-width: 768px) {
+  .container {
+    padding: 0 1rem;
+  }
   .heading-hero {
     font-size: 32px;
   }

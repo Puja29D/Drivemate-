@@ -73,12 +73,17 @@
   margin-bottom: 2rem;
 }
 
-.waveform-placeholder {
-  color: #9CA3AF;
-  font-size: 24px;
-  letter-spacing: 4px;
-  font-weight: 300;
-  opacity: 0.5;
+.waveform-static {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+}
+
+.waveform-static .wave-bar {
+  width: 3px;
+  border-radius: 99px;
+  background-color: #93C5FD;
 }
 
 .ai-big-mic {
@@ -137,7 +142,9 @@
 
 .ai-suggested-chips {
   display: flex;
-  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
   position: relative;
   z-index: 1;
 }
@@ -277,7 +284,20 @@
 }
 .chat-charger-img { position: relative; height: 100px; }
 .chat-charger-img img { width: 100%; height: 100%; object-fit: cover; }
-.best-match-badge { position: absolute; top: 8px; left: 8px; background: var(--color-primary); color: white; font-size: 10px; font-weight: 600; padding: 0.2rem 0.5rem; border-radius: 4px; }
+.best-match-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: var(--color-primary);
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 0.25rem 0.55rem;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
 .chat-charger-details { padding: 1rem; }
 
 .btn-chat-book { width: 100%; background: var(--color-primary); color: white; border: none; padding: 0.5rem; border-radius: 8px; font-size: 13px; font-weight: 500; cursor: pointer; transition: background 0.2s; }
@@ -305,7 +325,14 @@
   display: flex;
   flex-direction: column;
 }
-.rec-filters { display: flex; gap: 0.75rem; }
+.ai-rec-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.rec-filters { display: flex; gap: 0.75rem; flex-wrap: wrap; }
 .rec-filter { padding: 0.5rem 1.25rem; border-radius: 99px; font-size: 13px; font-weight: 500; border: 1px solid var(--color-border); background: white; cursor: pointer; }
 .rec-filter.active { background: var(--color-primary); color: white; border-color: var(--color-primary); }
 
@@ -313,13 +340,92 @@
 .rec-full-card { background: white; border: 1px solid var(--color-border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
 .rec-full-img { height: 140px; position: relative; }
 .rec-full-img img { width: 100%; height: 100%; object-fit: cover; }
-.rec-top-badge { position: absolute; top: 12px; left: 12px; color: white; font-size: 11px; font-weight: 600; padding: 0.25rem 0.75rem; border-radius: 99px; }
+.rec-top-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: 99px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
 .bg-blue-primary { background: var(--color-primary); }
-.bg-purple-primary { background: #8B5CF6; }
-.bg-green-primary { background: var(--color-success); }
-.bg-orange-primary { background: #F59E0B; }
+.bg-dark-glass { background: rgba(15, 23, 42, 0.78); }
 .top-right { position: absolute; top: 12px; right: 12px; }
 
 .rec-full-details { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; }
 .bg-success-light { background: rgba(34, 197, 94, 0.1); }
 .text-success { color: var(--color-success); }
+
+@media (max-width: 1100px) {
+  .ai-query-grid,
+  .rec-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .ai-content-area {
+    padding: 1.25rem 1rem;
+    height: auto;
+    min-height: calc(100vh - 72px);
+  }
+
+  .ai-hero-container {
+    padding: 2.5rem 1.25rem;
+  }
+
+  .ai-title {
+    font-size: 22px;
+  }
+
+  .ai-subtitle {
+    margin-bottom: 2rem;
+  }
+
+  .ai-mic-center {
+    gap: 1.25rem;
+  }
+
+  .ai-chat-view {
+    height: calc(100vh - 104px);
+    min-height: 520px;
+  }
+
+  .chat-messages-area {
+    padding: 1.25rem 1rem;
+  }
+
+  .message-bubble {
+    max-width: 92%;
+  }
+
+  .message-content-wrapper {
+    max-width: calc(100% - 48px);
+  }
+
+  .chat-input-area {
+    padding: 0.75rem 1rem;
+    gap: 0.5rem;
+  }
+
+  .chat-input-wrapper {
+    padding: 0.6rem 1rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .ai-query-grid,
+  .rec-grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .ai-chip {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -138,7 +138,7 @@ const LandingPage = () => {
       {/* 2. AI Assistant Preview */}
       <section className="section-padding ai-section">
         <div className="ai-content-left">
-          <span className="section-label">AI ASSISTANT</span>
+          <span className="section-label">AI Assistant</span>
           <h2 className="heading-section">Meet Your AI<br/>Charging Assistant</h2>
           <p className="text-body mb-8">Ask naturally. Drive confidently.</p>
           
@@ -229,7 +229,7 @@ const LandingPage = () => {
       <section className="section-padding">
         <div className="section-header-flex">
           <div>
-            <span className="section-label">POPULAR NEAR YOU</span>
+            <span className="section-label">Popular near you</span>
             <h2 className="heading-section">Trusted Community Chargers</h2>
             <p className="text-body mt-2">Verified chargers trusted by EV drivers.</p>
           </div>
@@ -273,7 +273,7 @@ const LandingPage = () => {
       {/* 4. How DriveMate Works */}
       <section className="section-padding bg-surface">
         <div className="text-center mb-10">
-          <span className="section-label">SIMPLE STEPS</span>
+          <span className="section-label">Simple steps</span>
           <h2 className="heading-section">How DriveMate Works</h2>
         </div>
         
@@ -300,7 +300,7 @@ const LandingPage = () => {
 
       {/* 5. Statistics */}
       <section className="section-padding">
-        <span className="section-label">OUR IMPACT</span>
+        <span className="section-label">Our impact</span>
         <h2 className="heading-section mb-8">Powering EV Drivers Everywhere</h2>
         
         <div className="stats-grid">
@@ -339,20 +339,20 @@ const LandingPage = () => {
       <section className="section-padding">
         <div className="section-header-flex">
           <div>
-            <span className="section-label">TESTIMONIALS</span>
+            <span className="section-label">Testimonials</span>
             <h2 className="heading-section">What Drivers Say</h2>
           </div>
           <div className="flex gap-2">
-            <button className="icon-btn"><ChevronLeft size={20} /></button>
-            <button className="icon-btn"><ChevronRight size={20} /></button>
+            <button className="icon-btn" aria-label="Previous testimonial"><ChevronLeft size={20} /></button>
+            <button className="icon-btn" aria-label="Next testimonial"><ChevronRight size={20} /></button>
           </div>
         </div>
         
         <div className="testimonials-grid">
           {[
-            { name: 'Rahul Sharma', car: 'Tesla Model 3', text: 'DriveMate AI made finding a charger so easy. The AI suggestions are really helpful!' },
-            { name: 'Priya Desai', car: 'Tata Nexon EV', text: 'I love the real-time availability and the simple booking process. Highly recommended!' },
-            { name: 'Amit Kulkarni', car: 'MG ZS EV', text: 'The community chargers and verified owners make it trustworthy and safe.' }
+            { name: 'Rahul Sharma', initials: 'RS', car: 'Tesla Model 3', text: 'DriveMate AI made finding a charger simple, and the route suggestions saved me a long detour.' },
+            { name: 'Priya Desai', initials: 'PD', car: 'Tata Nexon EV', text: 'Real-time availability and the quick slot booking flow make daily commutes predictable.' },
+            { name: 'Amit Kulkarni', initials: 'AK', car: 'MG ZS EV', text: 'Verified community chargers and transparent pricing give me confidence on longer highway trips.' }
           ].map((t, i) => (
             <div key={i} className="testimonial-card">
               <div className="flex gap-1 mb-3">
@@ -360,7 +360,7 @@ const LandingPage = () => {
               </div>
               <p className="testimonial-text">"{t.text}"</p>
               <div className="testimonial-user">
-                <div className="user-avatar"></div>
+                <div className="user-avatar">{t.initials}</div>
                 <div>
                   <h5 className="user-name">{t.name}</h5>
                   <p className="user-car">{t.car}</p>

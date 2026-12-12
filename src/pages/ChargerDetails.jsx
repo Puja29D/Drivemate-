@@ -1,18 +1,23 @@
 import React from 'react';
 import { Star, MapPin, Clock, ShieldCheck, Zap } from 'lucide-react';
+import { useNavigate, useParams } from 'react-router-dom';
 import DashboardLayout from '../components/DashboardLayout';
 import { useAuth } from '../context/AuthContext';
+import chargerImg from '../assets/ev-hero.jpg';
+import './ChargerBooking.css';
 
 const ChargerDetails = () => {
   const { isAuthenticated } = useAuth();
+  const navigate = useNavigate();
+  const { id } = useParams();
 
   const content = (
     <div className={isAuthenticated ? '' : 'container'} style={isAuthenticated ? undefined : { paddingTop: '2rem', paddingBottom: '4rem' }}>
-      <div className="card" style={{ padding: '2rem' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <div className="card charger-details-card">
+        <div className="charger-details-top">
           <div>
             <h1 className="heading-section">GreenCharge Hub</h1>
-            <div style={{ display: 'flex', gap: '1rem', marginTop: '0.5rem', color: 'var(--color-text-secondary)' }}>
+            <div className="charger-details-meta">
               <span style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
                 <Star size={16} color="#F59E0B" fill="#F59E0B" /> 4.8 (1.2k reviews)
               </span>
@@ -26,18 +31,18 @@ const ChargerDetails = () => {
           </div>
         </div>
 
-        <div style={{ display: 'flex', gap: '2rem', marginTop: '2rem' }}>
-          <div style={{ flex: 2, height: '400px', backgroundColor: '#E2E8F0', borderRadius: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <span style={{ color: '#64748B' }}>Charger Main Image</span>
+        <div className="charger-details-grid">
+          <div className="charger-details-media">
+            <img src={chargerImg} alt="GreenCharge Hub EV charging station" />
           </div>
           
-          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+          <div className="charger-details-side">
             <div className="card" style={{ backgroundColor: 'white' }}>
               <h3 style={{ marginBottom: '1rem' }}>Book Charger</h3>
               <p style={{ fontSize: '14px', color: 'var(--color-text-secondary)' }}>Estimated Cost:</p>
               <h2 style={{ marginBottom: '1.5rem' }}>₹360 <span style={{ fontSize: '14px', fontWeight: 'normal', color: 'var(--color-text-secondary)' }}>(approx.)</span></h2>
               
-              <button className="btn btn-primary" style={{ width: '100%' }}>Book Now</button>
+              <button className="btn btn-primary" style={{ width: '100%' }} onClick={() => navigate(`/booking/${id || 1}`)}>Book Now</button>
             </div>
             
             <div className="card" style={{ backgroundColor: 'white' }}>

@@ -19,35 +19,25 @@ const Footer = () => {
             <h4>Product</h4>
             <Link to="/find-chargers">Find Chargers</Link>
             <Link to="/ai-assistant">AI Assistant</Link>
-            <Link to="#">Booking</Link>
-            <Link to="#">Nearby Places</Link>
+            <Link to="/booking-history">Bookings</Link>
+            <Link to="/nearby-places">Nearby Places</Link>
           </div>
           <div className="footer-col">
-            <h4>Company</h4>
-            <Link to="#">About</Link>
-            <Link to="#">Careers</Link>
-            <Link to="#">Contact</Link>
+            <h4>Account</h4>
+            <Link to="/dashboard">Dashboard</Link>
+            <Link to="/my-vehicle">My Vehicle</Link>
+            <Link to="/login">Sign In</Link>
           </div>
           <div className="footer-col">
             <h4>Support</h4>
-            <Link to="#">Help Center</Link>
-            <Link to="#">FAQs</Link>
-            <Link to="#">Privacy Policy</Link>
-            <Link to="#">Terms of Service</Link>
-          </div>
-          <div className="footer-col">
-            <h4>Follow Us</h4>
-            <div className="social-links">
-              <div className="social-icon">in</div>
-              <div className="social-icon">tw</div>
-              <div className="social-icon">ig</div>
-              <div className="social-icon">yt</div>
-            </div>
+            <Link to="/settings">Settings</Link>
+            <Link to="/profile">Profile</Link>
+            <Link to="/register">Create Account</Link>
           </div>
         </div>
       </div>
       <div className="footer-bottom">
-        <p>© 2024 DriveMate AI. All rights reserved.</p>
+        <p>© 2026 DriveMate AI. All rights reserved.</p>
       </div>
     </footer>
   );

@@ -1,12 +1,20 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import DashboardLayout from '../components/DashboardLayout';
 import { useAuth } from '../context/AuthContext';
+import './ChargerBooking.css';
 
 const BookingFlow = () => {
   const { isAuthenticated } = useAuth();
+  const navigate = useNavigate();
+  const [selectedDay, setSelectedDay] = useState('Today');
+  const [selectedSlot, setSelectedSlot] = useState('10:00 AM - 12:00 PM');
 
   const content = (
-    <div className={isAuthenticated ? '' : 'container'} style={{ paddingTop: isAuthenticated ? '0' : '2rem', paddingBottom: '4rem', maxWidth: '800px', margin: '0 auto' }}>
+    <div
+      className={isAuthenticated ? 'booking-flow-container' : 'container booking-flow-container'}
+      style={{ paddingTop: isAuthenticated ? '0' : '2rem' }}
+    >
       <h1 className="heading-section" style={{ textAlign: 'center', marginBottom: '2rem' }}>Book Charger</h1>
       
       {/* Wizard Steps */}
@@ -33,28 +41,64 @@ const BookingFlow = () => {
         <h3 style={{ marginBottom: '1.5rem' }}>Select Time Slot</h3>
         <p style={{ color: 'var(--color-text-secondary)', marginBottom: '1rem' }}>Choose your preferred time slot</p>
         
-        {/* Date Selector Placeholder */}
+        {/* Date Selector */}
         <div style={{ display: 'flex', gap: '1rem', marginBottom: '2rem', overflowX: 'auto' }}>
-          <div className="card" style={{ padding: '1rem', borderColor: 'var(--color-primary)', backgroundColor: 'rgba(37, 99, 235, 0.05)', minWidth: '80px', textAlign: 'center', cursor: 'pointer' }}>
-            <p style={{ fontSize: '12px', color: 'var(--color-primary)' }}>Today</p>
-            <p style={{ fontWeight: '600', color: 'var(--color-primary)' }}>Apr 26</p>
-          </div>
-          <div className="card" style={{ padding: '1rem', minWidth: '80px', textAlign: 'center', cursor: 'pointer' }}>
-            <p style={{ fontSize: '12px', color: 'var(--color-text-secondary)' }}>Tomorrow</p>
-            <p style={{ fontWeight: '600' }}>Apr 27</p>
-          </div>
+          {[
+            { label: 'Today', date: 'Apr 26' },
+            { label: 'Tomorrow', date: 'Apr 27' },
+          ].map((d) => {
+            const active = selectedDay === d.label;
+            return (
+              <button
+                key={d.label}
+                type="button"
+                onClick={() => setSelectedDay(d.label)}
+                className="card"
+                style={{
+                  padding: '1rem',
+                  minWidth: '96px',
+                  textAlign: 'center',
+                  cursor: 'pointer',
+                  borderColor: active ? 'var(--color-primary)' : undefined,
+                  backgroundColor: active ? 'rgba(37, 99, 235, 0.05)' : undefined,
+                }}
+              >
+                <p style={{ fontSize: '12px', color: active ? 'var(--color-primary)' : 'var(--color-text-secondary)' }}>{d.label}</p>
+                <p style={{ fontWeight: '600', color: active ? 'var(--color-primary)' : undefined }}>{d.date}</p>
+              </button>
+            );
+          })}
         </div>
 
-        {/* Time Selector Placeholder */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1rem', marginBottom: '2rem' }}>
-          <div className="card" style={{ padding: '1rem', textAlign: 'center', cursor: 'pointer' }}>8:00 AM - 10:00 AM</div>
-          <div className="card" style={{ padding: '1rem', textAlign: 'center', cursor: 'pointer', borderColor: 'var(--color-primary)', backgroundColor: 'rgba(37, 99, 235, 0.05)', color: 'var(--color-primary)', fontWeight: '500' }}>10:00 AM - 12:00 PM</div>
-          <div className="card" style={{ padding: '1rem', textAlign: 'center', cursor: 'pointer' }}>12:00 PM - 2:00 PM</div>
+        {/* Time Selector */}
+        <div className="booking-slots-grid">
+          {['8:00 AM - 10:00 AM', '10:00 AM - 12:00 PM', '12:00 PM - 2:00 PM'].map((slot) => {
+            const active = selectedSlot === slot;
+            return (
+              <button
+                key={slot}
+                type="button"
+                onClick={() => setSelectedSlot(slot)}
+                className="card"
+                style={{
+                  padding: '1rem',
+                  textAlign: 'center',
+                  cursor: 'pointer',
+                  borderColor: active ? 'var(--color-primary)' : undefined,
+                  backgroundColor: active ? 'rgba(37, 99, 235, 0.05)' : undefined,
+                  color: active ? 'var(--color-primary)' : undefined,
+                  fontWeight: active ? '500' : undefined,
+                }}
+              >
+                {slot}
+              </button>
+            );
+          })}
         </div>
 
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '2rem', paddingTop: '1.5rem', borderTop: '1px solid var(--color-border)' }}>
-          <button className="btn btn-secondary">Back</button>
-          <button className="btn btn-primary">Continue →</button>
+          <button type="button" className="btn btn-secondary" onClick={() => navigate(-1)}>Back</button>
+          <button type="button" className="btn btn-primary" onClick={() => navigate('/booking-history')}>Continue →</button>
         </div>
       </div>
     </div>

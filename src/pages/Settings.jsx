@@ -118,19 +118,21 @@ const Settings = () => {
 
           <SettingsSection title="Connected Apps">
             {[
-              { name: 'Google', desc: 'Signed in via Google', icon: '🌐', connected: true },
-              { name: 'Apple', desc: 'Not connected', icon: '🍎', connected: false },
-            ].map(app => (
-              <div key={app.name} className="settings-toggle-row py-3 border-b last:border-0">
+              { name: 'Google', desc: 'Signed in via Google', Icon: Globe, connected: true },
+              { name: 'Apple', desc: 'Not connected', Icon: Smartphone, connected: false },
+            ].map(({ name, desc, Icon, connected }) => (
+              <div key={name} className="settings-toggle-row py-3 border-b last:border-0">
                 <div className="flex items-center gap-3">
-                  <span className="text-2xl">{app.icon}</span>
+                  <div className="v-stat-icon bg-gray-light">
+                    <Icon size={16} color="var(--color-text-primary)" />
+                  </div>
                   <div>
-                    <p className="font-medium text-sm">{app.name}</p>
-                    <p className="text-xs text-secondary">{app.desc}</p>
+                    <p className="font-medium text-sm">{name}</p>
+                    <p className="text-xs text-secondary">{desc}</p>
                   </div>
                 </div>
-                <button className={app.connected ? 'btn-ghost-sm text-red-500' : 'btn-primary-sm'}>
-                  {app.connected ? 'Disconnect' : 'Connect'}
+                <button className={connected ? 'btn-ghost-sm text-red-500' : 'btn-primary-sm'}>
+                  {connected ? 'Disconnect' : 'Connect'}
                 </button>
               </div>
             ))}

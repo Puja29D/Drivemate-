@@ -1,9 +1,9 @@
 import React from 'react';
 import { 
   Zap, Search, Settings, MapPin, Calendar, CloudSun, Battery, Clock, CheckCircle, 
-  ArrowRight, ShieldCheck, MoreHorizontal
+  ArrowRight, ShieldCheck, MoreHorizontal, Star
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import DashboardLayout from '../components/DashboardLayout';
 import { useAuth } from '../context/AuthContext';
 import mapImg from '../assets/map.jpg';
@@ -14,6 +14,7 @@ import './Dashboard.css';
 
 const Dashboard = () => {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const firstName = (user?.name || 'Pooja Sharma').split(' ')[0];
 
   return (
@@ -21,8 +22,8 @@ const Dashboard = () => {
           {/* Welcome Section */}
           <div className="welcome-section">
             <div>
-              <h1 className="welcome-title">Welcome back, {firstName}! <span className="wave">👋</span></h1>
-              <p className="welcome-subtitle">Ready to charge smarter today? DriveMate AI is here to help.</p>
+              <h1 className="welcome-title">Welcome back, {firstName}</h1>
+              <p className="welcome-subtitle">Charging overview and nearby availability for your vehicle.</p>
             </div>
             <div className="welcome-widgets">
               <div className="weather-widget">
@@ -62,7 +63,7 @@ const Dashboard = () => {
                     <h4 className="font-bold text-lg">82 km</h4>
                   </div>
                   
-                  <button className="btn-glass mt-4">
+                  <button className="btn-glass mt-4" onClick={() => navigate('/my-vehicle')}>
                     View Vehicle Details <ArrowRight size={14} />
                   </button>
                 </div>
@@ -100,9 +101,9 @@ const Dashboard = () => {
             <div className="map-card-dash">
               <div className="map-header">
                 <h3 className="font-bold text-sm">Find Chargers Near You</h3>
-                <a href="/find-chargers" className="text-xs font-medium text-primary flex items-center gap-1">
+                <Link to="/find-chargers" className="text-xs font-medium text-primary flex items-center gap-1">
                   View Map <ArrowRight size={12} />
-                </a>
+                </Link>
               </div>
               <div className="map-body">
                 <img src={mapImg} alt="Map" className="map-img-full" />
@@ -118,14 +119,14 @@ const Dashboard = () => {
           <div className="quick-actions-section">
             <h3 className="section-title">Quick Actions</h3>
             <div className="quick-actions-grid">
-              <a href="/find-chargers" className="action-card action-primary">
+              <Link to="/find-chargers" className="action-card action-primary">
                 <div className="action-icon-circle bg-white-20"><Search size={20} color="white" /></div>
                 <div className="action-text">
                   <h4 className="text-white">Find Charger</h4>
                   <p className="text-white-70">Search nearby chargers</p>
                 </div>
                 <div className="action-arrow bg-white"><ArrowRight size={16} color="var(--color-primary)" /></div>
-              </a>
+              </Link>
               
               <Link to="/ai-assistant" className="action-card action-white">
                 <div className="action-icon-circle bg-blue-light"><Zap size={20} color="var(--color-primary)" /></div>
@@ -162,9 +163,9 @@ const Dashboard = () => {
             <div className="recommended-section">
               <div className="section-header-flex">
                 <h3 className="section-title mb-0">Recommended Chargers for You</h3>
-                <a href="/find-chargers" className="text-xs font-medium text-primary flex items-center gap-1">
+                <Link to="/find-chargers" className="text-xs font-medium text-primary flex items-center gap-1">
                   View All Chargers <ArrowRight size={12} />
-                </a>
+                </Link>
               </div>
               
               <div className="rec-chargers-grid">
@@ -183,7 +184,9 @@ const Dashboard = () => {
                         <h4 className="font-bold text-sm">{c.name}</h4>
                         <span className="badge-verified"><ShieldCheck size={10} /> Verified</span>
                       </div>
-                      <p className="text-xs text-secondary mb-2">⭐ {c.rating} • {c.loc} • {c.dist}</p>
+                      <p className="text-xs text-secondary mb-2 flex items-center gap-1">
+                        <Star size={12} fill="#F59E0B" color="#F59E0B" /> {c.rating} • {c.loc} • {c.dist}
+                      </p>
                       
                       <div className="flex items-center gap-3 text-xs font-medium mb-3">
                         <span className="flex items-center gap-1"><Battery size={12} /> {c.speed}</span>
@@ -204,9 +207,9 @@ const Dashboard = () => {
             <div className="recent-activity-section">
               <div className="section-header-flex">
                 <h3 className="section-title mb-0">Recent Activity</h3>
-                <a href="#" className="text-xs font-medium text-primary flex items-center gap-1">
+                <Link to="/booking-history" className="text-xs font-medium text-primary flex items-center gap-1">
                   View All <ArrowRight size={12} />
-                </a>
+                </Link>
               </div>
               
               <div className="activity-list">
